@@ -1,0 +1,46 @@
+<section class="cars-showcase-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">НАШИ АВТОМОБИЛИ</h2>
+      <p class="section-subtitle">Тщательно отобранные премиальные автомобили</p>
+    </div>
+
+    <div class="cars-loading" *ngIf="loading">
+      <div class="loading-spinner"></div>
+    </div>
+
+    <div class="cars-grid" *ngIf="!loading">
+      <div class="car-card" *ngFor="let car of cars; let i = index" 
+           [attr.data-index]="i">
+        <div class="car-image-wrapper">
+          <img [src]="getCarImage(car)" [alt]="car.brand + ' ' + car.model" class="car-image">
+          <div class="car-overlay"></div>
+        </div>
+        
+        <div class="car-info">
+          <h3 class="car-title">{{ car.brand }} {{ car.model }}</h3>
+          
+          <div class="car-specs">
+            <span class="spec-item">{{ car.year }} год</span>
+            <span class="spec-divider">•</span>
+            <span class="spec-item">{{ formatMileage(car.mileage) }} км</span>
+            <span class="spec-divider">•</span>
+            <span class="spec-item">{{ car.bodyType }}</span>
+          </div>
+          
+          <div class="car-footer">
+            <div class="car-price">{{ formatPrice(car.price) }} ₽</div>
+            <button class="car-cta" (click)="scrollToForm(car.id)">
+              УЗНАТЬ БОЛЬШЕ
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+

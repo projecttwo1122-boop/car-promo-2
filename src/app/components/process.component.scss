@@ -1,0 +1,348 @@
+.process-section {
+  padding: 15vh 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(10, 10, 10, 0.5) 100%);
+  position: relative;
+  z-index: 6;
+  
+  /* Разделительная линия */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 1200px;
+    height: 1px;
+    background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(185, 28, 28, 0.25) 50%,
+      transparent 100%
+    );
+  }
+  
+  /* Восьмиугольник слева */
+  &::after {
+    content: '';
+    position: absolute;
+    top: 15%;
+    left: 4%;
+    width: 95px;
+    height: 95px;
+    background: transparent;
+    border: 2px solid var(--brand-red);
+    opacity: 0.18;
+    pointer-events: none;
+    clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+  }
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+  z-index: 1;
+  
+  /* Шестиугольник справа сверху */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 8%;
+    right: 5%;
+    width: 75px;
+    height: 75px;
+    background: transparent;
+    border: 2px solid var(--brand-red);
+    opacity: 0.17;
+    clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  }
+  
+  /* Квадраты справа снизу - двойной */
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 10%;
+    right: 4%;
+    width: 65px;
+    height: 65px;
+    border: 2px solid var(--brand-red);
+    opacity: 0.15;
+    transform: rotate(15deg);
+    box-shadow: 15px 15px 0 0 rgba(185, 28, 28, 0.08);
+  }
+}
+
+.section-title {
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+  text-align: center;
+  margin: 0 0 10vh;
+  position: relative;
+  
+  /* Линия под заголовком */
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 2px;
+    background: var(--brand-red);
+    opacity: 0.5;
+  }
+  
+  /* Маленькие угловые элементы по бокам */
+  &::before {
+    content: '';
+    position: absolute;
+    top: -2rem;
+    right: 15%;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--brand-red);
+    border-left: none;
+    border-bottom: none;
+    opacity: 0.15;
+    transform: rotate(45deg);
+  }
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8vh;
+}
+
+.step-card {
+  padding: 0;
+  border: none;
+  background: none;
+  opacity: 0;
+  animation: fadeInUp 0.8s ease forwards;
+  text-align: center;
+  position: relative;
+
+  @for $i from 0 through 10 {
+    &[data-index="#{$i}"] {
+      animation-delay: #{$i * 0.2}s;
+    }
+  }
+  
+  /* Декоративные элементы вокруг карточек */
+  &[data-index="0"]::before {
+    content: '';
+    position: absolute;
+    top: -2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 1px;
+    background: var(--brand-red);
+    opacity: 0.3;
+  }
+  
+  &[data-index="1"]::after {
+    content: '';
+    position: absolute;
+    bottom: -2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--brand-red);
+    border-radius: 50%;
+    opacity: 0.1;
+  }
+  
+  &[data-index="2"]::before {
+    content: '';
+    position: absolute;
+    top: -1rem;
+    right: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 30px 30px 0 0;
+    border-color: var(--brand-red) transparent transparent transparent;
+    opacity: 0.12;
+  }
+}
+
+.step-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 2rem;
+  
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0.85;
+  }
+}
+
+.step-number {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--brand-red);
+  margin-bottom: 1.25rem;
+  letter-spacing: 0.1em;
+  position: relative;
+  display: inline-block;
+  
+  /* Точки вокруг номера */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -15px;
+    width: 4px;
+    height: 4px;
+    background: var(--brand-red);
+    border-radius: 50%;
+    opacity: 0.4;
+  }
+  
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: -15px;
+    width: 4px;
+    height: 4px;
+    background: var(--brand-red);
+    border-radius: 50%;
+    opacity: 0.4;
+  }
+}
+
+.step-title {
+  font-size: clamp(1.25rem, 3vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+  margin: 0 0 1rem;
+  position: relative;
+  
+  /* Линия под заголовком */
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -0.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 1px;
+    background: var(--brand-red);
+    opacity: 0.3;
+  }
+}
+
+.step-description {
+  font-size: clamp(0.9375rem, 2vw, 1rem);
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin: 0;
+  max-width: 350px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 768px) {
+  .steps-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .process-section {
+    padding: 10vh 0;
+    
+    &::after {
+      width: 70px;
+      height: 70px;
+      top: 10%;
+      left: 5%;
+      opacity: 0.22;
+    }
+  }
+  
+  .process-section .container {
+    &::before {
+      width: 60px;
+      height: 60px;
+      top: 5%;
+      right: 5%;
+      opacity: 0.2;
+    }
+    
+    &::after {
+      width: 55px;
+      height: 55px;
+      bottom: 8%;
+      right: 4%;
+      opacity: 0.18;
+    }
+  }
+
+  .section-title {
+    margin-bottom: 6vh;
+    
+    &::before {
+      width: 35px;
+      height: 35px;
+      right: 10%;
+      opacity: 0.2;
+    }
+  }
+
+  .steps-grid {
+    gap: 6vh;
+  }
+  
+  .step-card {
+    &[data-index="0"]::before {
+      width: 50px;
+      opacity: 0.4;
+    }
+    
+    &[data-index="1"]::after {
+      width: 35px;
+      height: 35px;
+      opacity: 0.15;
+    }
+    
+    &[data-index="2"]::before {
+      border-width: 25px 25px 0 0;
+      opacity: 0.15;
+    }
+  }
+
+  .container {
+    padding: 0 1.5rem;
+  }
+  
+  .step-number::before,
+  .step-number::after {
+    width: 3px;
+    height: 3px;
+    opacity: 0.5;
+  }
+}

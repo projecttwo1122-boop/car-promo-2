@@ -1,0 +1,267 @@
+.intro-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+
+  &.fade-out {
+    opacity: 0;
+    pointer-events: none;
+  }
+  
+  /* Анимированные геометрические фигуры */
+  
+  /* Круг 1 - левый верхний */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 15%;
+    left: 10%;
+    width: 100px;
+    height: 100px;
+    border: 2px solid var(--brand-red);
+    border-radius: 50%;
+    opacity: 0;
+    animation: shapeAppear 0.6s ease 0.2s forwards, floatShape 4s ease-in-out 0.8s infinite;
+  }
+  
+  /* Квадрат - правый верхний */
+  &::after {
+    content: '';
+    position: absolute;
+    top: 20%;
+    right: 12%;
+    width: 80px;
+    height: 80px;
+    border: 2px solid var(--brand-red);
+    opacity: 0;
+    transform: rotate(45deg);
+    animation: shapeAppear 0.6s ease 0.4s forwards, rotateShape 6s linear 1s infinite;
+  }
+}
+
+.logo-container {
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+  z-index: 2;
+  
+  /* Треугольник слева */
+  &::before {
+    content: '';
+    position: absolute;
+    bottom: -8rem;
+    left: -10rem;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 0 0 120px 120px;
+    border-color: transparent transparent var(--brand-red) transparent;
+    opacity: 0;
+    animation: shapeAppear 0.6s ease 0.6s forwards;
+  }
+  
+  /* Шестиугольник справа */
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -6rem;
+    right: -8rem;
+    width: 90px;
+    height: 90px;
+    background: transparent;
+    border: 2px solid var(--brand-red);
+    opacity: 0;
+    clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+    animation: shapeAppear 0.6s ease 0.8s forwards, pulseShape 3s ease-in-out 1.4s infinite;
+  }
+}
+
+.logo-reveal {
+  animation: revealLogo 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.logo-text {
+  font-size: clamp(2.5rem, 10vw, 4rem);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #fff;
+  margin: 0;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
+}
+
+.logo-subtitle {
+  font-size: clamp(0.875rem, 2.5vw, 1.125rem);
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  color: #999;
+  margin: 1rem 0 0;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.6s forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes revealLogo {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Появление геометрических фигур */
+@keyframes shapeAppear {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) rotate(0deg);
+  }
+  100% {
+    opacity: 0.3;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* Плавание фигур */
+@keyframes floatShape {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+/* Вращение */
+@keyframes rotateShape {
+  0% {
+    transform: rotate(45deg);
+  }
+  100% {
+    transform: rotate(405deg);
+  }
+}
+
+/* Пульсация */
+@keyframes pulseShape {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.5;
+  }
+}
+
+/* Геометрические фигуры */
+.geo-shape {
+  position: absolute;
+  opacity: 0;
+  z-index: 1;
+}
+
+/* Треугольник 1 - снизу слева */
+.geo-triangle-1 {
+  bottom: 10%;
+  left: 8%;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 0 90px 90px;
+  border-color: transparent transparent var(--brand-red) transparent;
+  animation: shapeAppear 0.5s ease 0.3s forwards, floatShape 5s ease-in-out 0.8s infinite;
+}
+
+/* Круг 1 - справа снизу */
+.geo-circle-1 {
+  bottom: 15%;
+  right: 10%;
+  width: 85px;
+  height: 85px;
+  border: 2px solid var(--brand-red);
+  border-radius: 50%;
+  animation: shapeAppear 0.5s ease 0.5s forwards, pulseShape 4s ease-in-out 1s infinite;
+}
+
+/* Квадрат 1 - слева сверху */
+.geo-square-1 {
+  top: 12%;
+  left: 15%;
+  width: 70px;
+  height: 70px;
+  border: 2px solid var(--brand-red);
+  transform: rotate(20deg);
+  animation: shapeAppear 0.5s ease 0.7s forwards, rotateShape 8s linear 1.2s infinite;
+}
+
+/* Шестиугольник - справа сверху */
+.geo-hexagon-1 {
+  top: 18%;
+  right: 15%;
+  width: 75px;
+  height: 75px;
+  background: transparent;
+  border: 2px solid var(--brand-red);
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  animation: shapeAppear 0.5s ease 0.9s forwards, floatShape 6s ease-in-out 1.4s infinite reverse;
+}
+
+/* Ромб - центр слева */
+.geo-diamond-1 {
+  top: 50%;
+  left: 5%;
+  width: 60px;
+  height: 60px;
+  border: 2px solid var(--brand-red);
+  transform: rotate(45deg);
+  animation: shapeAppear 0.5s ease 1.1s forwards, pulseShape 5s ease-in-out 1.6s infinite;
+}
+
+@media (max-width: 768px) {
+  .geo-triangle-1 {
+    border-width: 0 0 60px 60px;
+    left: 5%;
+  }
+  
+  .geo-circle-1 {
+    width: 60px;
+    height: 60px;
+    right: 5%;
+  }
+  
+  .geo-square-1 {
+    width: 50px;
+    height: 50px;
+    left: 8%;
+  }
+  
+  .geo-hexagon-1 {
+    width: 55px;
+    height: 55px;
+    right: 8%;
+  }
+  
+  .geo-diamond-1 {
+    width: 45px;
+    height: 45px;
+  }
+}
+

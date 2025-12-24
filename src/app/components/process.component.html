@@ -1,0 +1,18 @@
+<section class="process-section">
+  <div class="container">
+    <h2 class="section-title">КАК МЫ РАБОТАЕМ</h2>
+    
+    <div class="steps-grid">
+      <div class="step-card" *ngFor="let step of steps; let i = index"
+           [attr.data-index]="i">
+        <div class="step-icon">
+          <img [src]="step.icon" [alt]="step.title" />
+        </div>
+        <div class="step-number">{{ step.number }}</div>
+        <h3 class="step-title">{{ step.title }}</h3>
+        <p class="step-description">{{ step.description }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+

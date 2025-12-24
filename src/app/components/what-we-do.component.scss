@@ -1,0 +1,335 @@
+.what-we-do-section {
+  padding: 15vh 0 12vh;
+  position: relative;
+  z-index: 9;
+  
+  /* Большой круг слева сверху */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 10%;
+    left: 3%;
+    width: 120px;
+    height: 120px;
+    border: 2px solid var(--brand-red);
+    border-radius: 50%;
+    opacity: 0.15;
+    pointer-events: none;
+  }
+  
+  /* Ромб справа снизу */
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 15%;
+    right: 4%;
+    width: 90px;
+    height: 90px;
+    border: 2px solid var(--brand-red);
+    opacity: 0.18;
+    pointer-events: none;
+    transform: rotate(45deg);
+  }
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+  z-index: 1;
+  
+  /* Круг слева сверху */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 3%;
+    left: -3.5rem;
+    width: 70px;
+    height: 70px;
+    border: 2px solid var(--brand-red);
+    border-radius: 50%;
+    opacity: 0.2;
+  }
+  
+  /* Квадрат справа в середине */
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: -3rem;
+    width: 60px;
+    height: 60px;
+    border: 1px solid var(--brand-red);
+    opacity: 0.15;
+    transform: rotate(20deg);
+  }
+}
+
+.statement {
+  margin-bottom: 12vh;
+  opacity: 0;
+  animation: fadeInUp 1s ease forwards;
+  position: relative;
+
+  &[data-index="0"] {
+    animation-delay: 0.2s;
+  }
+
+  /* Первая statement - ромб справа сверху */
+  &[data-index="0"]::after {
+    content: '';
+    position: absolute;
+    top: -1rem;
+    right: 12%;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--brand-red);
+    opacity: 0.16;
+    transform: rotate(45deg);
+  }
+
+  &[data-index="1"] {
+    animation-delay: 0.4s;
+    
+    /* Шестиугольник справа */
+    &::after {
+      content: '';
+      position: absolute;
+      top: -1.5rem;
+      right: 8%;
+      width: 50px;
+      height: 50px;
+      background: transparent;
+      border: 1px solid var(--brand-red);
+      opacity: 0.16;
+      clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+    }
+    
+    /* Пунктирная линия слева */
+    &::before {
+      content: '';
+      position: absolute;
+      bottom: -2rem;
+      left: 8%;
+      width: 70px;
+      height: 1px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--brand-red) 0px,
+        var(--brand-red) 6px,
+        transparent 6px,
+        transparent 12px
+      );
+      opacity: 0.25;
+    }
+  }
+
+  &[data-index="2"] {
+    animation-delay: 0.6s;
+    
+    /* Круг с точкой внутри */
+    &::before {
+      content: '';
+      position: absolute;
+      bottom: -1.5rem;
+      right: 10%;
+      width: 45px;
+      height: 45px;
+      border: 2px solid var(--brand-red);
+      border-radius: 50%;
+      opacity: 0.18;
+    }
+    
+    /* Двойной квадрат слева сверху */
+    &::after {
+      content: '';
+      position: absolute;
+      top: -1.5rem;
+      left: 15%;
+      width: 35px;
+      height: 35px;
+      border: 1px solid var(--brand-red);
+      opacity: 0.14;
+      box-shadow: 8px 8px 0 0 rgba(185, 28, 28, 0.1),
+                  8px 8px 0 0 var(--brand-red);
+    }
+  }
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.statement-number {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--brand-red);
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  position: relative;
+  display: inline-block;
+  
+  /* Линия после номера */
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: -40px;
+    width: 30px;
+    height: 1px;
+    background: var(--brand-red);
+    opacity: 0.3;
+  }
+}
+
+.statement-title {
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 1rem;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  position: relative;
+  padding-left: 1.5rem;
+  
+  /* Вертикальная линия слева */
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.25em;
+    width: 3px;
+    height: 1.5em;
+    background: var(--brand-red);
+    opacity: 0.7;
+  }
+  
+  /* Маленький квадрат справа */
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: -3rem;
+    width: 15px;
+    height: 15px;
+    border: 1px solid var(--brand-red);
+    opacity: 0.15;
+    transform: rotate(45deg);
+  }
+}
+
+.statement-text {
+  font-size: clamp(1rem, 2vw, 1.0625rem);
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  max-width: 650px;
+}
+
+/* Дополнительные декоративные элементы для секции */
+.what-we-do-section {
+  /* Маленький треугольник справа сверху */
+  .container::before {
+    border-right: 30px solid transparent;
+    border-top: 30px solid var(--brand-red);
+    opacity: 0.1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .what-we-do-section {
+    padding: 10vh 0 8vh;
+    
+    &::before {
+      width: 80px;
+      height: 80px;
+      top: 5%;
+      left: 5%;
+      opacity: 0.2;
+    }
+    
+    &::after {
+      width: 70px;
+      height: 70px;
+      bottom: 8%;
+      right: 5%;
+      opacity: 0.22;
+    }
+  }
+
+  .statement {
+    margin-bottom: 8vh;
+    
+    &[data-index="0"]::after {
+      width: 35px;
+      height: 35px;
+      right: 5%;
+      opacity: 0.2;
+    }
+    
+    &[data-index="1"]::after {
+      width: 40px;
+      height: 40px;
+      right: 3%;
+      opacity: 0.2;
+    }
+    
+    &[data-index="1"]::before {
+      width: 50px;
+      left: 3%;
+      opacity: 0.3;
+    }
+    
+    &[data-index="2"]::before {
+      width: 40px;
+      height: 40px;
+      right: 3%;
+      opacity: 0.25;
+    }
+    
+    &[data-index="2"]::after {
+      width: 30px;
+      height: 30px;
+      left: 5%;
+      opacity: 0.2;
+    }
+  }
+
+  .container {
+    padding: 0 1.5rem;
+    
+    &::before {
+      width: 50px;
+      height: 50px;
+      left: -2rem;
+      opacity: 0.2;
+    }
+    
+    &::after {
+      width: 55px;
+      height: 55px;
+      right: -1.5rem;
+      opacity: 0.22;
+    }
+  }
+  
+  .statement-title::after {
+    right: -2rem;
+    width: 12px;
+    height: 12px;
+    opacity: 0.2;
+  }
+}

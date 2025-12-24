@@ -1,0 +1,90 @@
+<section class="lead-form-section">
+  <div class="container">
+    <div class="form-header">
+      <h2 class="form-title">НАЧНИТЕ ПОИСК</h2>
+      <p class="form-subtitle">
+        Оставьте заявку, и мы подберем автомобиль<br>
+        вашей мечты в течение 24 часов
+      </p>
+    </div>
+
+    <form class="lead-form" (ngSubmit)="onSubmit()" *ngIf="!submitted">
+      <div class="form-group">
+        <input
+          type="text"
+          class="form-input"
+          placeholder="Ваше имя"
+          [(ngModel)]="formData.name"
+          name="name"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <input
+          type="tel"
+          class="form-input"
+          placeholder="Телефон"
+          [(ngModel)]="formData.phone"
+          name="phone"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <input
+          type="text"
+          class="form-input"
+          placeholder="Telegram / WhatsApp (необязательно)"
+          [(ngModel)]="formData.messenger"
+          name="messenger"
+        />
+      </div>
+
+      <div class="form-group">
+        <input
+          type="text"
+          class="form-input"
+          placeholder="Примерный бюджет (необязательно)"
+          [(ngModel)]="formData.budget"
+          name="budget"
+        />
+      </div>
+
+      <div class="form-group">
+        <textarea
+          class="form-textarea"
+          placeholder="Комментарий: марка, модель, пожелания (необязательно)"
+          [(ngModel)]="formData.comment"
+          name="comment"
+          rows="4"
+        ></textarea>
+      </div>
+
+      <button
+        type="submit"
+        class="form-submit"
+        [disabled]="submitting || !formData.name || !formData.phone"
+      >
+        {{ submitting ? 'ОТПРАВКА...' : 'ОТПРАВИТЬ ЗАЯВКУ' }}
+      </button>
+
+      <p class="form-notice" *ngIf="error">
+        Произошла ошибка. Попробуйте еще раз.
+      </p>
+    </form>
+
+    <div class="success-message" *ngIf="submitted">
+      <div class="success-icon">✓</div>
+      <h3 class="success-title">ЗАЯВКА ОТПРАВЛЕНА</h3>
+      <p class="success-text">
+        Мы свяжемся с вами в ближайшее время
+      </p>
+    </div>
+  </div>
+</section>
+
+
+
+
+

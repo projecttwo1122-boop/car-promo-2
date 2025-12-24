@@ -1,0 +1,15 @@
+<section class="what-we-do-section">
+  <div class="container">
+    <div class="statement" *ngFor="let item of statements; let i = index" 
+         [attr.data-index]="i">
+      <div class="statement-number">0{{ i + 1 }}</div>
+      <h3 class="statement-title">{{ item.title }}</h3>
+      <p class="statement-text">{{ item.text }}</p>
+    </div>
+  </div>
+</section>
+
+
+
+
+

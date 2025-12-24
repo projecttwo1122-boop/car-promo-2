@@ -1,0 +1,20 @@
+<section class="why-us-section">
+  <!-- Дополнительные геометрические фигуры -->
+  <div class="geo-circle-1"></div>
+  <div class="geo-octagon"></div>
+  <div class="geo-diamond"></div>
+  <div class="geo-hexagon"></div>
+  <div class="geo-triangle"></div>
+  <div class="geo-square-small"></div>
+  <div class="geo-circle-dot"></div>
+  <div class="geo-double-square"></div>
+  <div class="geo-star"></div>
+  
+  <div class="container">
+    <div class="manifest-item" *ngFor="let item of manifests; let i = index"
+         [attr.data-index]="i">
+      <h2 class="manifest-text">{{ item }}</h2>
+    </div>
+  </div>
+</section>
+
