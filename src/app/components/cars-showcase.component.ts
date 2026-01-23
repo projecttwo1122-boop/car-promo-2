@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 
 interface ProcessStep {
   number: string;
-  icon: string; // SVG path
+  icon: string; // Material Icons name
   title: string;
   description: string;
 }
@@ -19,7 +19,7 @@ export class CarsShowcaseComponent {
   processSteps: ProcessStep[] = [
     {
       number: '01',
-      icon: 'clipboard', // Заявка
+      icon: 'assignment', // Заявка
       title: 'Заявка',
       description: 'Вы оставляете заявку с пожеланиями по автомобилю и бюджету'
     },
@@ -31,13 +31,13 @@ export class CarsShowcaseComponent {
     },
     {
       number: '03',
-      icon: 'settings', // Диагностика
+      icon: 'build', // Диагностика
       title: 'Диагностика',
       description: 'Полная техническая проверка по 150+ пунктам'
     },
     {
       number: '04',
-      icon: 'check', // Сделка
+      icon: 'verified', // Сделка
       title: 'Сделка',
       description: 'Сопровождаем на всех этапах до передачи ключей'
     }
