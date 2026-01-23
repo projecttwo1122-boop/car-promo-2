@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
-interface GalleryItem {
-  image: string;
+interface ProcessStep {
+  number: string;
+  icon: string; // SVG path
   title: string;
   description: string;
 }
@@ -15,26 +16,30 @@ interface GalleryItem {
   styleUrls: ['./cars-showcase.component.scss']
 })
 export class CarsShowcaseComponent {
-  galleryItems: GalleryItem[] = [
+  processSteps: ProcessStep[] = [
     {
-      image: '/3-promt-1.png',
-      title: 'Полная диагностика',
-      description: 'Проверяем каждый автомобиль по 150+ пунктам перед покупкой'
+      number: '01',
+      icon: 'clipboard', // Заявка
+      title: 'Заявка',
+      description: 'Вы оставляете заявку с пожеланиями по автомобилю и бюджету'
     },
     {
-      image: '/3-promt-2.png',
-      title: 'Юридическая чистота',
-      description: 'Проверка истории, залогов, ограничений и документов'
+      number: '02',
+      icon: 'search', // Поиск
+      title: 'Поиск',
+      description: 'Мы подбираем варианты и проверяем историю каждого авто'
     },
     {
-      image: '/3-promt-3.png',
-      title: 'Техническая экспертиза',
-      description: 'Компьютерная диагностика и осмотр квалифицированным механиком'
+      number: '03',
+      icon: 'settings', // Диагностика
+      title: 'Диагностика',
+      description: 'Полная техническая проверка по 150+ пунктам'
     },
     {
-      image: '/3-promt-4.png',
-      title: 'Помощь в сделке',
-      description: 'Сопровождение на всех этапах: от осмотра до передачи авто'
+      number: '04',
+      icon: 'check', // Сделка
+      title: 'Сделка',
+      description: 'Сопровождаем на всех этапах до передачи ключей'
     }
   ];
 
