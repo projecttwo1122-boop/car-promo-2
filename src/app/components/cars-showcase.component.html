@@ -1,44 +1,38 @@
 <section class="cars-showcase-section">
   <div class="container">
     <div class="section-header">
-      <h2 class="section-title">НАШИ АВТОМОБИЛИ</h2>
-      <p class="section-subtitle">Тщательно отобранные премиальные автомобили</p>
+      <h2 class="section-title">КАК МЫ РАБОТАЕМ</h2>
+      <p class="section-subtitle">Комплексный подход к подбору вашего автомобиля</p>
     </div>
 
-    <div class="cars-loading" *ngIf="loading">
-      <div class="loading-spinner"></div>
-    </div>
-
-    <div class="cars-grid" *ngIf="!loading">
-      <div class="car-card" *ngFor="let car of cars; let i = index" 
+    <div class="gallery-grid">
+      <div class="gallery-card" *ngFor="let item of galleryItems; let i = index" 
            [attr.data-index]="i">
-        <div class="car-image-wrapper">
-          <img [src]="getCarImage(car)" [alt]="car.brand + ' ' + car.model" class="car-image">
-          <div class="car-overlay"></div>
+        <div class="gallery-image-wrapper">
+          <img [src]="item.image" [alt]="item.title" class="gallery-image">
+          <div class="gallery-overlay"></div>
+          <div class="gallery-number">0{{ i + 1 }}</div>
         </div>
         
-        <div class="car-info">
-          <h3 class="car-title">{{ car.brand }} {{ car.model }}</h3>
-          
-          <div class="car-specs">
-            <span class="spec-item">{{ car.year }} год</span>
-            <span class="spec-divider">•</span>
-            <span class="spec-item">{{ formatMileage(car.mileage) }} км</span>
-            <span class="spec-divider">•</span>
-            <span class="spec-item">{{ car.bodyType }}</span>
-          </div>
-          
-          <div class="car-footer">
-            <div class="car-price">{{ formatPrice(car.price) }} ₽</div>
-            <button class="car-cta" (click)="scrollToForm(car.id)">
-              УЗНАТЬ БОЛЬШЕ
-            </button>
-          </div>
+        <div class="gallery-info">
+          <h3 class="gallery-title">{{ item.title }}</h3>
+          <p class="gallery-description">{{ item.description }}</p>
         </div>
       </div>
     </div>
+
+    <div class="gallery-cta">
+      <button class="cta-button" (click)="scrollToForm()">
+        ОСТАВИТЬ ЗАЯВКУ
+      </button>
+      <p class="cta-note">Бесплатная консультация по подбору</p>
+    </div>
   </div>
 </section>
+
+
+
+
 
 
 

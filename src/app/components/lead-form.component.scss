@@ -253,6 +253,50 @@
   text-align: center;
 }
 
+/* Captcha styles */
+.captcha-group {
+  margin-bottom: 1.5rem;
+  
+  &::before {
+    display: none;
+  }
+}
+
+.captcha-container {
+  display: flex;
+  justify-content: center;
+  min-height: 100px;
+  
+  // Стилизация iframe капчи
+  :deep(iframe) {
+    border-radius: 4px;
+  }
+}
+
+.captcha-error {
+  margin: 0.75rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--brand-red);
+  text-align: center;
+}
+
+.form-privacy {
+  margin-top: 1.25rem;
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+  text-align: center;
+  
+  a {
+    color: var(--text-secondary);
+    text-decoration: underline;
+    transition: color 0.2s ease;
+    
+    &:hover {
+      color: var(--brand-red);
+    }
+  }
+}
+
 .success-message {
   text-align: center;
   padding: 4rem 0;

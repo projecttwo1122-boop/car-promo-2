@@ -61,6 +61,14 @@
         ></textarea>
       </div>
 
+      <!-- Яндекс SmartCaptcha (показывается только если включена) -->
+      <div class="form-group captcha-group" *ngIf="captchaEnabled">
+        <div id="captcha-container" class="captcha-container"></div>
+        <p class="captcha-error" *ngIf="captchaError">
+          Пожалуйста, подтвердите, что вы не робот
+        </p>
+      </div>
+
       <button
         type="submit"
         class="form-submit"
@@ -71,6 +79,11 @@
 
       <p class="form-notice" *ngIf="error">
         Произошла ошибка. Попробуйте еще раз.
+      </p>
+
+      <p class="form-privacy">
+        Нажимая кнопку, вы соглашаетесь с 
+        <a href="/privacy-policy" target="_blank">политикой конфиденциальности</a>
       </p>
     </form>
 
@@ -83,6 +96,10 @@
     </div>
   </div>
 </section>
+
+
+
+
 
 
 
