@@ -19,27 +19,27 @@ export class CarsShowcaseComponent {
   processSteps: ProcessStep[] = [
     {
       number: '01',
-      icon: 'assignment', // Заявка
-      title: 'Заявка',
-      description: 'Вы оставляете заявку с пожеланиями по автомобилю и бюджету'
+      icon: 'chat',
+      title: 'Консультация',
+      description: 'Обсуждаем ваши требования, бюджет и предпочтения по марке'
     },
     {
       number: '02',
-      icon: 'search', // Поиск
-      title: 'Поиск',
-      description: 'Мы подбираем варианты и проверяем историю каждого авто'
+      icon: 'fact_check',
+      title: 'Анализ рынка',
+      description: 'Находим лучшие предложения и проверяем юридическую чистоту'
     },
     {
       number: '03',
-      icon: 'build', // Диагностика
-      title: 'Диагностика',
-      description: 'Полная техническая проверка по 150+ пунктам'
+      icon: 'engineering',
+      title: 'Техосмотр',
+      description: 'Выезд на осмотр с диагностическим оборудованием'
     },
     {
       number: '04',
-      icon: 'verified', // Сделка
-      title: 'Сделка',
-      description: 'Сопровождаем на всех этапах до передачи ключей'
+      icon: 'handshake',
+      title: 'Оформление',
+      description: 'Безопасная сделка с полным юридическим сопровождением'
     }
   ];
 
