@@ -124,21 +124,27 @@
   }
 }
 
-.footer-contacts {
+.footer-features {
   display: flex;
   flex-direction: column;
-  gap: 0.875rem;
+  gap: 1rem;
 
-  .contact-link {
-    font-size: 1rem;
+  .feature-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+
+  .feature-number {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--brand-red);
+  }
+
+  .feature-text {
+    font-size: 0.875rem;
     font-weight: 300;
-    color: var(--text-secondary);
-    text-decoration: none;
-    transition: color 0.3s ease;
-
-    &:hover {
-      color: var(--brand-red);
-    }
+    color: var(--text-tertiary);
   }
 }
 
