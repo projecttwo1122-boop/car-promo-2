@@ -16,6 +16,8 @@
           placeholder="Ваше имя"
           [(ngModel)]="formData.name"
           name="name"
+          (focus)="onFieldFocus('name')"
+          (input)="onFieldChange('name', formData.name)"
           required
         />
       </div>
@@ -27,6 +29,8 @@
           placeholder="Телефон"
           [(ngModel)]="formData.phone"
           name="phone"
+          (focus)="onFieldFocus('phone')"
+          (input)="onFieldChange('phone', formData.phone)"
           required
         />
       </div>
@@ -38,6 +42,8 @@
           placeholder="Telegram / WhatsApp (необязательно)"
           [(ngModel)]="formData.messenger"
           name="messenger"
+          (focus)="onFieldFocus('messenger')"
+          (input)="onFieldChange('messenger', formData.messenger)"
         />
       </div>
 
@@ -48,6 +54,8 @@
           placeholder="Примерный бюджет (необязательно)"
           [(ngModel)]="formData.budget"
           name="budget"
+          (focus)="onFieldFocus('budget')"
+          (input)="onFieldChange('budget', formData.budget)"
         />
       </div>
 
@@ -57,6 +65,8 @@
           placeholder="Комментарий: марка, модель, пожелания (необязательно)"
           [(ngModel)]="formData.comment"
           name="comment"
+          (focus)="onFieldFocus('comment')"
+          (input)="onFieldChange('comment', formData.comment)"
           rows="4"
         ></textarea>
       </div>

@@ -22,8 +22,8 @@
       </div>
 
       <div class="footer-legal">
-        <a routerLink="/privacy" class="legal-link">Политика конфиденциальности</a>
-        <a routerLink="/terms" class="legal-link">Пользовательское соглашение</a>
+        <a routerLink="/privacy" class="legal-link" (click)="onLinkClick('legal', 'privacy')">Политика конфиденциальности</a>
+        <a routerLink="/terms" class="legal-link" (click)="onLinkClick('legal', 'terms')">Пользовательское соглашение</a>
       </div>
     </div>
 

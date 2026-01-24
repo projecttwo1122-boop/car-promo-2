@@ -3,6 +3,7 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { ApiService, LeadData } from '../services/api.service';
+import { DittofeedService } from '../services/dittofeed.service';
 
 declare global {
   interface Window {
@@ -28,7 +29,10 @@ declare global {
 export class LeadFormComponent implements AfterViewInit, OnDestroy {
   private apiService = inject(ApiService);
   private router = inject(Router);
+  private dittofeedService = inject(DittofeedService);
   private isBrowser: boolean;
+  private formStarted = false; // Флаг начала заполнения формы
+  private formViewed = false; // Флаг просмотра формы
 
   // Яндекс SmartCaptcha ключ
   private readonly CAPTCHA_SITEKEY = 'ysc1_ZIUl0NBMS0boqIsQ47Wj1aSebS0Ug7sPejdr2Ycn0a1ca71c';
@@ -59,6 +63,51 @@ export class LeadFormComponent implements AfterViewInit, OnDestroy {
   ngAfterViewInit() {
     if (this.isBrowser && this.captchaEnabled) {
       this.initCaptcha();
+    }
+
+    // Отслеживаем когда форма попадает в viewport
+    if (this.isBrowser) {
+      this.trackFormView();
+    }
+  }
+
+  private trackFormView() {
+    const formElement = document.querySelector('.lead-form-section');
+    if (!formElement) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !this.formViewed) {
+          this.formViewed = true;
+          this.dittofeedService.track('form_viewed', {
+            source: 'car-promo-2',
+            location: 'lead_form_section'
+          });
+          observer.disconnect();
+        }
+      });
+    }, { threshold: 0.3 });
+
+    observer.observe(formElement);
+  }
+
+  onFieldFocus(fieldName: string) {
+    if (!this.formStarted) {
+      this.formStarted = true;
+      this.dittofeedService.track('form_started', {
+        source: 'car-promo-2',
+        firstField: fieldName
+      });
+    }
+  }
+
+  onFieldChange(fieldName: string, value: string) {
+    if (!this.formStarted && value.length > 0) {
+      this.formStarted = true;
+      this.dittofeedService.track('form_started', {
+        source: 'car-promo-2',
+        firstField: fieldName
+      });
     }
   }
 
@@ -118,8 +167,28 @@ export class LeadFormComponent implements AfterViewInit, OnDestroy {
     }
 
     this.apiService.submitLead(dataToSend).subscribe({
-      next: () => {
+      next: (response) => {
         this.submitting = false;
+        
+        // Отслеживаем успешную отправку формы в Dittofeed
+        const userId = `lead_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+        this.dittofeedService.identifyAndTrack(
+          userId,
+          'lead_submitted',
+          {
+            name: this.formData.name,
+            phone: this.formData.phone,
+            email: this.formData.messenger || undefined,
+          },
+          {
+            source: 'car-promo-2',
+            budget: this.formData.budget || undefined,
+            messenger: this.formData.messenger || undefined,
+            hasComment: !!this.formData.comment,
+            carId: this.formData.carId,
+          }
+        );
+        
         // Редирект на страницу "Спасибо"
         this.router.navigate(['/thank-you']);
       },
@@ -127,6 +196,13 @@ export class LeadFormComponent implements AfterViewInit, OnDestroy {
         console.error('Error submitting lead:', error);
         this.error = true;
         this.submitting = false;
+        
+        // Отслеживаем ошибку отправки формы
+        this.dittofeedService.track('lead_submission_failed', {
+          source: 'car-promo-2',
+          error: error.message || 'Unknown error',
+        });
+        
         // Сброс капчи при ошибке
         if (this.captchaEnabled) {
           this.resetCaptcha();

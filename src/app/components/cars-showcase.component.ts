@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { DittofeedService } from '../services/dittofeed.service';
 
 interface ProcessStep {
   number: string;
@@ -16,6 +17,8 @@ interface ProcessStep {
   styleUrls: ['./cars-showcase.component.scss']
 })
 export class CarsShowcaseComponent {
+  private dittofeedService = inject(DittofeedService);
+
   processSteps: ProcessStep[] = [
     {
       number: '01',
@@ -44,6 +47,13 @@ export class CarsShowcaseComponent {
   ];
 
   scrollToForm() {
+    // Отслеживаем клик по кнопке в секции процесса
+    this.dittofeedService.track('cta_button_clicked', {
+      buttonName: 'Подобрать автомобиль',
+      location: 'process_section',
+      action: 'scroll_to_form'
+    });
+
     const formElement = document.querySelector('.lead-form-section');
     if (formElement) {
       formElement.scrollIntoView({ behavior: 'smooth' });
