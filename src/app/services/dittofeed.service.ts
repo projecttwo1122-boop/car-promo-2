@@ -15,6 +15,8 @@ export class DittofeedService {
   /**
    * Инициализация Dittofeed SDK
    * Должна быть вызвана один раз при старте приложения
+   * 
+   * @returns Promise<void>
    */
   async initialize(): Promise<void> {
     if (!this.isBrowser || this.initialized) {
@@ -46,9 +48,18 @@ export class DittofeedService {
   }
 
   /**
-   * Идентифицировать пользователя
+   * Идентифицировать пользователя в Dittofeed
+   * 
    * @param userId Уникальный идентификатор пользователя
    * @param traits Свойства пользователя (email, phone, name и т.д.)
+   * @example
+   * ```typescript
+   * dittofeedService.identify('user123', {
+   *   name: 'Иван Иванов',
+   *   email: 'ivan@example.com',
+   *   phone: '+79991234567'
+   * });
+   * ```
    */
   identify(userId: string, traits?: Record<string, any>): void {
     if (!this.isBrowser || !this.initialized) {
@@ -66,10 +77,18 @@ export class DittofeedService {
   }
 
   /**
-   * Отправить событие
+   * Отправить событие в Dittofeed
+   * 
    * @param event Название события
    * @param properties Свойства события
    * @param userId Опциональный идентификатор пользователя (если не указан, используется anonymous ID)
+   * @example
+   * ```typescript
+   * dittofeedService.track('button_clicked', {
+   *   buttonName: 'Заказать звонок',
+   *   page: 'home'
+   * }, 'user123');
+   * ```
    */
   track(event: string, properties?: Record<string, any>, userId?: string): void {
     if (!this.isBrowser || !this.initialized) {

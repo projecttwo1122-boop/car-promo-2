@@ -11,6 +11,7 @@
 - **TypeScript** - типобезопасный код
 - **SCSS** - мощные возможности стилизации
 - **Integration with car-api** - интеграция с backend API
+- **Dittofeed Analytics** - отслеживание событий и автоматизация email-маркетинга
 
 ## 🚀 Быстрый старт
 
@@ -53,7 +54,8 @@ src/
 │   ├── pages/               # Страницы
 │   │   └── home.page.*
 │   ├── services/            # Сервисы
-│   │   └── api.service.ts
+│   │   ├── api.service.ts
+│   │   └── dittofeed.service.ts  # Интеграция с Dittofeed
 │   ├── app.ts
 │   ├── app.html
 │   ├── app.scss
@@ -95,9 +97,26 @@ export const environment = {
 ```typescript
 export const environment = {
   production: true,
-  API_URL: 'https://your-api.railway.app'
+  API_URL: 'https://your-api.railway.app',
+  DITTOFEED_API_URL: 'https://your-dittofeed.railway.app',
+  DITTOFEED_API_KEY: 'your-api-key'
 };
 ```
+
+### Dittofeed Analytics
+
+Проект интегрирован с Dittofeed для отслеживания событий и автоматизации email-маркетинга.
+
+**Отслеживаемые события:**
+- `page_viewed` - просмотр страниц
+- `form_viewed` - форма попала в viewport
+- `form_started` - начало заполнения формы
+- `lead_submitted` - успешная отправка формы
+- `cta_button_clicked` - клики по CTA кнопкам
+- `footer_link_clicked` - клики по ссылкам в футере
+- `thank_you_page_viewed` - просмотр страницы благодарности
+
+Подробнее см. [DITTOFEED_INTEGRATION.md](./DITTOFEED_INTEGRATION.md)
 
 ### Изображения
 
